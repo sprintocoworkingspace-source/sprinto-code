@@ -60,8 +60,15 @@
         }
 
         @keyframes pulse-grow {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.08); }
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.08);
+            }
         }
 
         .splash-hidden {
@@ -123,7 +130,9 @@
             text-transform: uppercase;
         }
 
-        .hidden { display: none !important; }
+        .hidden {
+            display: none !important;
+        }
 
         #member-card {
             border-radius: 2rem;
@@ -137,9 +146,19 @@
             transition: all 0.5s ease;
         }
 
-        .card-purple { background: var(--sprinto-gradient); }
-        .card-gold { background: var(--gold-gradient); color: #432c00; }
-        .card-silver { background: var(--silver-gradient); color: #2c3e50; }
+        .card-purple {
+            background: var(--sprinto-gradient);
+        }
+
+        .card-gold {
+            background: var(--gold-gradient);
+            color: #432c00;
+        }
+
+        .card-silver {
+            background: var(--silver-gradient);
+            color: #2c3e50;
+        }
 
         #card-english-name {
             word-wrap: break-word;
@@ -180,8 +199,8 @@
         </div>
 
         <div id="registration-form-container" class="px-8 md:px-14 pb-14">
-            <form id="sprinto-form"
-                action="https://script.google.com/macros/s/AKfycbw-KuY0BTWm2kqnI1-rDKJ_40iM69EulZ2h8EYQCY8fD5aC7cMvuCDrPlcVmuGAfAIk8Q/exec"
+            <form
+                action="https://script.google.com/macros/s/AKfycby76hwxo0Yhnaz48GcbV7TmbGQTTWfNOISZwXi6yrKkbXzBRjOB0EMLap7WqtoGPiFthw/exec"
                 method="POST" target="hidden_iframe" onsubmit="return handleFormSubmit(this);">
 
                 <input type="hidden" id="timestamp" name="timestamp">
@@ -190,28 +209,33 @@
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
                     <div>
-                        <div class="label-wrap"><span class="label-ar">الاسم بالكامل</span><span class="label-en">Ar Name</span></div>
+                        <div class="label-wrap"><span class="label-ar">الاسم بالكامل</span><span class="label-en">Ar
+                                Name</span></div>
                         <input type="text" id="nameArabic" name="nameArabic" required class="input-modern">
                     </div>
                     <div>
-                        <div class="label-wrap"><span class="label-ar">الاسم بالإنجليزية</span><span class="label-en">En Name</span></div>
+                        <div class="label-wrap"><span class="label-ar">الاسم بالإنجليزية</span><span class="label-en">En
+                                Name</span></div>
                         <input type="text" id="nameEnglish" name="nameEnglish" required class="input-modern text-left"
                             dir="ltr" oninput="this.value = this.value.toUpperCase()">
                     </div>
                     <div>
-                        <div class="label-wrap"><span class="label-ar">رقم التليفون</span><span class="label-en">Mobile</span></div>
+                        <div class="label-wrap"><span class="label-ar">رقم التليفون</span><span
+                                class="label-en">Mobile</span></div>
                         <input type="tel" id="phonePrimary" name="phonePrimary" required class="input-modern text-left"
                             dir="ltr">
                     </div>
                     <div>
-                        <div class="label-wrap"><span class="label-ar">رقم احتياطي</span><span class="label-en">Alt Phone</span></div>
+                        <div class="label-wrap"><span class="label-ar">رقم احتياطي</span><span class="label-en">Alt
+                                Phone</span></div>
                         <input type="tel" id="phoneSecondary" name="phoneSecondary" class="input-modern text-left"
                             dir="ltr">
                     </div>
                 </div>
 
                 <div class="mt-6">
-                    <div class="label-wrap"><span class="label-ar">نوع العضوية</span><span class="label-en">Membership</span></div>
+                    <div class="label-wrap"><span class="label-ar">نوع العضوية</span><span
+                            class="label-en">Membership</span></div>
                     <select id="roleDisplay" class="input-modern font-bold cursor-pointer" onchange="updateMainRole()">
                         <option value="Student">طالب | Student</option>
                         <option value="Freelancer">مُستقل | Freelancer</option>
@@ -227,7 +251,8 @@
                 </div>
 
                 <div id="student-branch-box" class="hidden mt-4 p-4 bg-purple-50 rounded-2xl border border-purple-100">
-                    <div class="label-wrap"><span class="label-ar">المرحلة الدراسية</span><span class="label-en">Study Level</span></div>
+                    <div class="label-wrap"><span class="label-ar">المرحلة الدراسية</span><span class="label-en">Study
+                            Level</span></div>
                     <select id="studyLevel" class="input-modern" onchange="updateStudentLevel()">
                         <option value="">اختر المرحلة...</option>
                         <option value="HighSchool">ثانوي</option>
@@ -255,7 +280,8 @@
                 </div>
 
                 <div id="email-box" class="mt-6 hidden">
-                    <div class="label-wrap"><span class="label-ar">البريد الإلكتروني</span><span class="label-en">Email</span></div>
+                    <div class="label-wrap"><span class="label-ar">البريد الإلكتروني</span><span
+                            class="label-en">Email</span></div>
                     <input type="email" id="email" name="email" class="input-modern text-left" dir="ltr">
                 </div>
 
@@ -270,7 +296,8 @@
                 <div class="flex justify-between items-start mb-6">
                     <span class="card-logo-text">SprintO</span>
                     <span id="card-tier-text"
-                        class="bg-white/20 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest">Official Member</span>
+                        class="bg-white/20 px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest">Official
+                        Member</span>
                 </div>
                 <div class="text-right mb-6">
                     <p id="card-membership-type" class="text-[10px] opacity-70 mb-1 uppercase font-bold"></p>
@@ -284,7 +311,8 @@
                     </div>
                 </div>
             </div>
-            <button id="download-card-btn" class="w-full mt-10 btn-modern py-5 text-md shadow-lg">تحميل البطاقة كصورة</button>
+            <button id="download-card-btn" class="w-full mt-10 btn-modern py-5 text-md shadow-lg">تحميل البطاقة
+                كصورة</button>
             <button onclick="window.location.reload()"
                 class="mt-8 text-[10px] font-bold text-gray-400 uppercase tracking-widest">+ تسجيل جديد</button>
         </div>
@@ -330,31 +358,8 @@
             if (level === 'OtherS') document.getElementById('other-stud-box').classList.remove('hidden');
         }
 
-        async function handleFormSubmit(form) {
+        function handleFormSubmit(form) {
             const phone = document.getElementById('phonePrimary').value;
-            const submitBtn = document.getElementById('submit-btn');
-            const scriptURL = form.action;
-
-            // 1. حالة التحقق
-            submitBtn.disabled = true;
-            submitBtn.innerText = 'جاري التحقق...';
-
-            try {
-                // استدعاء الـ Web App للتحقق من وجود الرقم
-                const response = await fetch(`${scriptURL}?phone=${phone}`);
-                const data = await response.json();
-
-                if (data.exists) {
-                    alert("⚠️ هذا الرقم مسجل بالفعل لدينا!");
-                    submitBtn.disabled = false;
-                    submitBtn.innerText = 'Complete Registration';
-                    return false; 
-                }
-            } catch (e) {
-                console.log("Validation bypassed due to connection or CORS");
-            }
-
-            // 2. إذا كان الرقم جديداً، أكمل منطق التكويد
             const nameEng = document.getElementById('nameEnglish').value.trim();
             const names = nameEng.split(/\s+/);
             const code = `${(names[0]?.[0] || 'X')}${(names[1]?.[0] || names[0]?.[1] || 'Y')}-${phone.slice(-4)}`.toUpperCase();
@@ -369,7 +374,8 @@
                 document.getElementById('dynamicInfo').value = val;
             }
 
-            document.getElementById('timestamp').value = new Date().toLocaleString('ar-EG');
+            // إرسال التاريخ بتنسيق ISO لتجنب العربية
+            document.getElementById('timestamp').value = new Date().toISOString();
             document.getElementById('customerCode').value = code;
             document.getElementById('roleEnglish').value = role;
 
@@ -380,9 +386,9 @@
                 roleValue: role
             };
 
-            submitBtn.innerText = 'جاري الحفظ...';
+            document.getElementById('submit-btn').disabled = true;
+            document.getElementById('submit-btn').innerText = 'Saving...';
             submitted = true;
-            form.submit(); // إرسال البيانات النهائية
             return true;
         }
 
