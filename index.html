@@ -200,7 +200,7 @@
 
         <div id="registration-form-container" class="px-8 md:px-14 pb-14">
             <form
-                action="https://script.google.com/macros/s/AKfycby76hwxo0Yhnaz48GcbV7TmbGQTTWfNOISZwXi6yrKkbXzBRjOB0EMLap7WqtoGPiFthw/exec"
+                action="https://script.google.com/macros/s/AKfycbxGsJw0PgSi0D0CYHFzqIsgyXaG63v8xa8qt5BXg5F44N7sdgLmcNuNF8rritgU2Yip/exec"
                 method="POST" target="hidden_iframe" onsubmit="return handleFormSubmit(this);">
 
                 <input type="hidden" id="timestamp" name="timestamp">
@@ -230,6 +230,21 @@
                                 Phone</span></div>
                         <input type="tel" id="phoneSecondary" name="phoneSecondary" class="input-modern text-left"
                             dir="ltr">
+                    </div>
+                    <div>
+                        <div class="label-wrap"><span class="label-ar">الجنس</span><span class="label-en">Gender</span>
+                        </div>
+                        <select id="gender" name="gender" required class="input-modern font-bold cursor-pointer">
+                            <option value="" disabled selected>اختر الجنس...</option>
+                            <option value="Male">ذكر | Male</option>
+                            <option value="Female">أنثى | Female</option>
+                        </select>
+                    </div>
+                    <div>
+                        <div class="label-wrap"><span class="label-ar">العنوان (اختياري)</span><span
+                                class="label-en">Address</span></div>
+                        <input type="text" id="address" name="address" class="input-modern"
+                            placeholder="مثال: القاهرة، مدينة نصر">
                     </div>
                 </div>
 
@@ -374,7 +389,6 @@
                 document.getElementById('dynamicInfo').value = val;
             }
 
-            // إرسال التاريخ بتنسيق ISO لتجنب العربية
             document.getElementById('timestamp').value = new Date().toISOString();
             document.getElementById('customerCode').value = code;
             document.getElementById('roleEnglish').value = role;
