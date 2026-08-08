@@ -207,25 +207,49 @@
                 <input type="hidden" id="customerCode" name="customerCode">
                 <input type="hidden" id="roleEnglish" name="role">
 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
-                    <div>
+                <input type="hidden" id="hiddenCourseName" name="courseName">
+                <input type="hidden" id="hiddenParentName" name="parentName">
+                <input type="hidden" id="hiddenParentPhone" name="parentPhone">
+                <input type="hidden" id="hiddenTraineeName" name="traineeName">
+                <input type="hidden" id="hiddenTraineePhone" name="traineePhone">
+
+                <div class="mt-6">
+                    <div class="label-wrap"><span class="label-ar">نوع العضوية</span><span
+                            class="label-en">Membership</span></div>
+                    <select id="roleDisplay" class="input-modern font-bold cursor-pointer" onchange="updateMainRole()">
+                        <option value="Student">طالب | Student</option>
+                        <option value="Course Student">فئات الكورسات | Course Student</option>
+                        <option value="Freelancer">مُستقل | Freelancer</option>
+                        <option value="Start up">شركة ناشئة | Start up</option>
+                        <option value="Company">شركة | Company</option>
+                        <option value="Trainer">مُدرب | Trainer</option>
+                        <option value="Governmental organization">مؤسسة حكومية | Gov</option>
+                        <option value="Non governmental organization">مؤسسة غير حكومية | NGO</option>
+                        <option value="Store">متجر | Store</option>
+                        <option value="Parent">ولي أمر | Parent</option>
+                        <option value="Other">آخر | Other</option>
+                    </select>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                    <div id="field-nameArabic">
                         <div class="label-wrap"><span class="label-ar">الاسم بالكامل</span><span class="label-en">Ar
                                 Name</span></div>
                         <input type="text" id="nameArabic" name="nameArabic" required class="input-modern">
                     </div>
-                    <div>
+                    <div id="field-nameEnglish">
                         <div class="label-wrap"><span class="label-ar">الاسم بالإنجليزية</span><span class="label-en">En
                                 Name</span></div>
                         <input type="text" id="nameEnglish" name="nameEnglish" required class="input-modern text-left"
                             dir="ltr" oninput="this.value = this.value.toUpperCase()">
                     </div>
-                    <div>
+                    <div id="field-phonePrimary">
                         <div class="label-wrap"><span class="label-ar">رقم التليفون</span><span
                                 class="label-en">Mobile</span></div>
                         <input type="tel" id="phonePrimary" name="phonePrimary" required class="input-modern text-left"
                             dir="ltr">
                     </div>
-                    <div>
+                    <div id="field-phoneSecondary">
                         <div class="label-wrap"><span class="label-ar">رقم احتياطي</span><span class="label-en">Alt
                                 Phone</span></div>
                         <input type="tel" id="phoneSecondary" name="phoneSecondary" class="input-modern text-left"
@@ -248,21 +272,38 @@
                     </div>
                 </div>
 
-                <div class="mt-6">
-                    <div class="label-wrap"><span class="label-ar">نوع العضوية</span><span
-                            class="label-en">Membership</span></div>
-                    <select id="roleDisplay" class="input-modern font-bold cursor-pointer" onchange="updateMainRole()">
-                        <option value="Student">طالب | Student</option>
-                        <option value="Freelancer">مُستقل | Freelancer</option>
-                        <option value="Start up">شركة ناشئة | Start up</option>
-                        <option value="Company">شركة | Company</option>
-                        <option value="Trainer">مُدرب | Trainer</option>
-                        <option value="Governmental organization">مؤسسة حكومية | Gov</option>
-                        <option value="Non governmental organization">مؤسسة غير حكومية | NGO</option>
-                        <option value="Store">متجر | Store</option>
-                        <option value="Parent">ولي أمر | Parent</option>
-                        <option value="Other">آخر | Other</option>
-                    </select>
+                <!-- قسم فئات الكورسات -->
+                <div id="course-branch-box" class="hidden mt-6 p-5 bg-purple-50 rounded-2xl border border-purple-100">
+                    <h3 class="text-md font-bold text-purple-900 mb-4 text-center">بيانات كورس التدريب</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="md:col-span-2">
+                            <div class="label-wrap"><span class="label-ar">اسم الكورس</span><span
+                                    class="label-en">Course Name</span></div>
+                            <input type="text" id="courseName" placeholder="اكتب اسم الكورس..." class="input-modern">
+                        </div>
+                        <div>
+                            <div class="label-wrap"><span class="label-ar">اسم ولي الأمر</span><span
+                                    class="label-en">Parent Name</span></div>
+                            <input type="text" id="parentName" placeholder="اسم ولي الأمر" class="input-modern">
+                        </div>
+                        <div>
+                            <div class="label-wrap"><span class="label-ar">رقم تليفون ولي الأمر</span><span
+                                    class="label-en">Parent Phone</span></div>
+                            <input type="tel" id="parentPhone" placeholder="رقم تليفون ولي الأمر"
+                                class="input-modern text-left" dir="ltr">
+                        </div>
+                        <div>
+                            <div class="label-wrap"><span class="label-ar">اسم المتدرب</span><span
+                                    class="label-en">Trainee Name</span></div>
+                            <input type="text" id="traineeName" placeholder="اسم المتدرب" class="input-modern">
+                        </div>
+                        <div>
+                            <div class="label-wrap"><span class="label-ar">رقم تليفون المتدرب</span><span
+                                    class="label-en">Trainee Phone</span></div>
+                            <input type="tel" id="traineePhone" placeholder="رقم تليفون المتدرب"
+                                class="input-modern text-left" dir="ltr">
+                        </div>
+                    </div>
                 </div>
 
                 <div id="student-branch-box" class="hidden mt-4 p-4 bg-purple-50 rounded-2xl border border-purple-100">
@@ -343,24 +384,62 @@
         function updateMainRole() {
             const role = document.getElementById('roleDisplay').value;
             const sBox = document.getElementById('student-branch-box');
+            const cBox = document.getElementById('course-branch-box');
             const dBox = document.getElementById('dynamic-field-box');
             const eBox = document.getElementById('email-box');
             const arL = document.getElementById('dyn-ar');
             const enL = document.getElementById('dyn-en');
 
-            sBox.classList.add('hidden'); dBox.classList.add('hidden'); eBox.classList.add('hidden');
+            const fieldArName = document.getElementById('field-nameArabic');
+            const fieldPhonePrimary = document.getElementById('field-phonePrimary');
+            const fieldPhoneSecondary = document.getElementById('field-phoneSecondary');
 
-            if (role === 'Student') {
-                sBox.classList.remove('hidden');
-            } else if (role === 'Other') {
-                dBox.classList.remove('hidden'); eBox.classList.remove('hidden');
-                arL.innerText = 'وضح من فضلك'; enL.innerText = 'Please Specify';
-            } else if (role !== 'Parent') {
-                dBox.classList.remove('hidden'); eBox.classList.remove('hidden');
-                arL.innerText = (role === 'Freelancer') ? 'مجال العمل' : (role === 'Trainer' ? 'مجال التدريب' : 'اسم الكيان');
-                enL.innerText = (role === 'Freelancer') ? 'Profession' : (role === 'Trainer' ? 'Training Area' : 'Entity Name');
+            sBox.classList.add('hidden');
+            cBox.classList.add('hidden');
+            dBox.classList.add('hidden');
+            eBox.classList.add('hidden');
+
+            if (role === 'Course Student') {
+                fieldArName.classList.add('hidden');
+                fieldPhonePrimary.classList.add('hidden');
+                fieldPhoneSecondary.classList.add('hidden');
+
+                document.getElementById('nameArabic').required = false;
+                document.getElementById('phonePrimary').required = false;
+
+                document.getElementById('courseName').required = true;
+                document.getElementById('parentName').required = true;
+                document.getElementById('parentPhone').required = true;
+                document.getElementById('traineeName').required = true;
+                document.getElementById('traineePhone').required = true;
+
+                cBox.classList.remove('hidden');
+            } else {
+                fieldArName.classList.remove('hidden');
+                fieldPhonePrimary.classList.remove('hidden');
+                fieldPhoneSecondary.classList.remove('hidden');
+
+                document.getElementById('nameArabic').required = true;
+                document.getElementById('phonePrimary').required = true;
+
+                document.getElementById('courseName').required = false;
+                document.getElementById('parentName').required = false;
+                document.getElementById('parentPhone').required = false;
+                document.getElementById('traineeName').required = false;
+                document.getElementById('traineePhone').required = false;
+
+                if (role === 'Student') {
+                    sBox.classList.remove('hidden');
+                } else if (role === 'Other') {
+                    dBox.classList.remove('hidden'); eBox.classList.remove('hidden');
+                    arL.innerText = 'وضح من فضلك'; enL.innerText = 'Please Specify';
+                } else if (role !== 'Parent') {
+                    dBox.classList.remove('hidden'); eBox.classList.remove('hidden');
+                    arL.innerText = (role === 'Freelancer') ? 'مجال العمل' : (role === 'Trainer' ? 'مجال التدريب' : 'اسم الكيان');
+                    enL.innerText = (role === 'Freelancer') ? 'Profession' : (role === 'Trainer' ? 'Training Area' : 'Entity Name');
+                }
+                if (role !== 'Student') eBox.classList.remove('hidden');
             }
-            if (role !== 'Student') eBox.classList.remove('hidden');
         }
 
         function updateStudentLevel() {
@@ -374,13 +453,30 @@
         }
 
         function handleFormSubmit(form) {
-            const phone = document.getElementById('phonePrimary').value;
-            const nameEng = document.getElementById('nameEnglish').value.trim();
-            const names = nameEng.split(/\s+/);
-            const code = `${(names[0]?.[0] || 'X')}${(names[1]?.[0] || names[0]?.[1] || 'Y')}-${phone.slice(-4)}`.toUpperCase();
             const role = document.getElementById('roleDisplay').value;
+            let phone = document.getElementById('phonePrimary').value;
+            let nameEng = document.getElementById('nameEnglish').value.trim();
 
-            if (role === 'Student') {
+            if (role === 'Course Student') {
+                const cName = document.getElementById('courseName').value;
+                const pName = document.getElementById('parentName').value;
+                const pPhone = document.getElementById('parentPhone').value;
+                const tName = document.getElementById('traineeName').value;
+                const tPhone = document.getElementById('traineePhone').value;
+
+                document.getElementById('hiddenCourseName').value = cName;
+                document.getElementById('hiddenParentName').value = pName;
+                document.getElementById('hiddenParentPhone').value = pPhone;
+                document.getElementById('hiddenTraineeName').value = tName;
+                document.getElementById('hiddenTraineePhone').value = tPhone;
+
+                // إسناد اسم المتدرب إلى حقل الاسم ورقم ولي الأمر كـ رقم الهاتف الرئيسي للشيت
+                document.getElementById('nameArabic').value = tName;
+                document.getElementById('phonePrimary').value = pPhone; // تم تحويل التليفون الرئيسي إلى رقم ولي الأمر
+                phone = pPhone;
+
+                document.getElementById('dynamicInfo').value = `الكورس: ${cName} | ولي الأمر: ${pName} (${pPhone}) | المتدرب: ${tName} (${tPhone})`;
+            } else if (role === 'Student') {
                 const level = document.getElementById('studyLevel').value;
                 let val = "";
                 if (level === 'HighSchool') val = "ثانوي - " + document.getElementById('hsType').value;
@@ -388,6 +484,9 @@
                 else if (level === 'OtherS') val = "طالب أخرى - " + document.getElementById('otherStudInput').value;
                 document.getElementById('dynamicInfo').value = val;
             }
+
+            const names = nameEng.split(/\s+/);
+            const code = `${(names[0]?.[0] || 'X')}${(names[1]?.[0] || names[0]?.[1] || 'Y')}-${phone.slice(-4)}`.toUpperCase();
 
             document.getElementById('timestamp').value = new Date().toISOString();
             document.getElementById('customerCode').value = code;
