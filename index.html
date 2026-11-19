@@ -982,9 +982,10 @@
             };
 
             try {
-                const response = await fetch('/api/register', {
+                const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyIl3RmaI7q6sfOvVx_cMavj27rdqmomNKnDw2wygBYXhDgKYxiDExHaJ0wzlgFEMwe8Q/exec';
+                const response = await fetch(SCRIPT_URL, {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                     body: JSON.stringify(payload)
                 });
 
