@@ -415,8 +415,7 @@
         <div class="dream-text-ar">اسبق حلمك</div>
     </div>
 
-    <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"
-        onload="if(typeof submitted !== 'undefined' && submitted) { showSuccess(); }"></iframe>
+
 
     <div id="main-container" class="w-full max-w-2xl glass-card rounded-[3rem] overflow-hidden my-6">
 
@@ -430,9 +429,7 @@
         </div>
 
         <div id="registration-form-container" class="px-6 sm:px-14 pb-14">
-            <form
-                action="https://script.google.com/macros/s/AKfycbxGsJw0PgSi0D0CYHFzqIsgyXaG63v8xa8qt5BXg5F44N7sdgLmcNuNF8rritgU2Yip/exec"
-                method="POST" target="hidden_iframe" onsubmit="return handleFormSubmit(this);">
+            <form id="registration-form" onsubmit="return handleFormSubmit(event);" novalidate>
 
                 <input type="hidden" id="timestamp" name="timestamp">
                 <input type="hidden" id="customerCode" name="customerCode">
@@ -469,25 +466,29 @@
                         <div class="label-wrap"><span class="label-ar">الاسم بالكامل</span><span class="label-en">Ar
                                 Name</span></div>
                         <input type="text" id="nameArabic" name="nameArabic" required class="input-modern"
-                            placeholder="أدخل الاسم الرباعي">
+                            placeholder="أدخل الاسم الرباعي" oninput="handleArabicNameInput(this)">
+                        <p id="nameArabic-error" class="hidden text-red-400 text-xs font-bold mt-2">⚠️ أرجو إدخال الاسم باللغة العربية فقط</p>
                     </div>
                     <div id="field-nameEnglish">
                         <div class="label-wrap"><span class="label-ar">الاسم بالإنجليزية</span><span class="label-en">En
                                 Name</span></div>
                         <input type="text" id="nameEnglish" name="nameEnglish" required class="input-modern text-left"
-                            dir="ltr" placeholder="FULL ENGLISH NAME" oninput="this.value = this.value.toUpperCase()">
+                            dir="ltr" placeholder="FULL ENGLISH NAME" oninput="handleEnglishNameInput(this)">
+                        <p id="nameEnglish-error" class="hidden text-red-400 text-xs font-bold mt-2">⚠️ أرجو إدخال الاسم باللغة الإنجليزية</p>
                     </div>
                     <div id="field-phonePrimary">
                         <div class="label-wrap"><span class="label-ar">رقم التليفون</span><span
                                 class="label-en">Mobile</span></div>
-                        <input type="tel" id="phonePrimary" name="phonePrimary" required class="input-modern text-left"
-                            dir="ltr" placeholder="01xxxxxxxxx">
+                        <input type="tel" id="phonePrimary" name="phonePrimary" required maxlength="11" inputmode="numeric" class="input-modern text-left"
+                            dir="ltr" placeholder="01xxxxxxxxx (11 رقم)" oninput="handlePhoneInput(this, 'phonePrimary-error')">
+                        <p id="phonePrimary-error" class="hidden text-red-400 text-xs font-bold mt-2">⚠️ رقم التليفون يجب أن يكون 11 رقم بالضبط</p>
                     </div>
                     <div id="field-phoneSecondary">
                         <div class="label-wrap"><span class="label-ar">رقم احتياطي</span><span class="label-en">Alt
                                 Phone</span></div>
-                        <input type="tel" id="phoneSecondary" name="phoneSecondary" class="input-modern text-left"
-                            dir="ltr" placeholder="01xxxxxxxxx">
+                        <input type="tel" id="phoneSecondary" name="phoneSecondary" maxlength="11" inputmode="numeric" class="input-modern text-left"
+                            dir="ltr" placeholder="01xxxxxxxxx (11 رقم)" oninput="handlePhoneInput(this, 'phoneSecondary-error', true)">
+                        <p id="phoneSecondary-error" class="hidden text-red-400 text-xs font-bold mt-2">⚠️ رقم التليفون الاحتياطي يجب أن يكون 11 رقم بالضبط</p>
                     </div>
                     <div>
                         <div class="label-wrap"><span class="label-ar">الجنس</span><span class="label-en">Gender</span>
@@ -582,9 +583,12 @@
                         placeholder="name@domain.com">
                 </div>
 
+                <!-- رسالة الخطأ -->
+                <div id="form-error-box" class="hidden mt-6 p-4 rounded-2xl bg-red-500/15 border border-red-500/40 text-red-300 text-sm font-bold text-center"></div>
+
                 <!-- زر الإرسال -->
                 <button type="submit" id="submit-btn"
-                    class="w-full mt-10 btn-modern py-5 text-lg font-black tracking-widest uppercase">
+                    class="w-full mt-8 btn-modern py-5 text-lg font-black tracking-widest uppercase">
                     Complete Registration
                 </button>
             </form>
@@ -597,7 +601,7 @@
                 ✓
             </div>
             <h2 class="text-3xl font-black mb-1 text-white">تم التسجيل بنجاح!</h2>
-            <p class="text-slate-400 text-sm mb-6">تم إنسال بطاقة العضوية الرقمية الخاصة بك</p>
+            <p class="text-slate-400 text-sm mb-6">تم إصدار بطاقة العضوية الرقمية الخاصة بك</p>
 
             <!-- Card 3D Wrapper -->
             <div class="card-wrapper-3d">
@@ -669,7 +673,79 @@
             }, 2500);
         });
 
-        var submitted = false;
+        let isSubmitting = false;
+        let isSubmitted = false;
+        const currentSubmissionId = (typeof crypto !== 'undefined' && crypto.randomUUID)
+            ? crypto.randomUUID()
+            : ('sub_' + Date.now() + '_' + Math.random().toString(36).slice(2, 10));
+
+        function normalizeDigits(str) {
+            if (!str) return '';
+            return String(str)
+                .replace(/[\u0660-\u0669]/g, d => String(d.charCodeAt(0) - 0x0660))
+                .replace(/[\u06F0-\u06F9]/g, d => String(d.charCodeAt(0) - 0x06F0));
+        }
+
+        function handleArabicNameInput(input) {
+            const raw = input.value;
+            const hasInvalidChars = /[^\u0621-\u064A\u0671-\u06D3\s]/.test(raw);
+            const errEl = document.getElementById('nameArabic-error');
+            if (hasInvalidChars) {
+                input.value = raw.replace(/[^\u0621-\u064A\u0671-\u06D3\s]/g, '');
+                errEl.innerText = '⚠️ أرجو إدخال الاسم باللغة العربية فقط';
+                errEl.classList.remove('hidden');
+                input.style.borderColor = '#ef4444';
+            } else {
+                errEl.classList.add('hidden');
+                input.style.borderColor = '';
+            }
+        }
+
+        function handlePhoneInput(input, errorId, isOptional = false) {
+            const normalized = normalizeDigits(input.value).replace(/\D/g, '').slice(0, 11);
+            input.value = normalized;
+            const errEl = document.getElementById(errorId);
+            if (!errEl) return;
+            if (normalized.length === 0 && isOptional) {
+                errEl.classList.add('hidden');
+                input.style.borderColor = '';
+            } else if (normalized.length > 0 && normalized.length !== 11) {
+                errEl.classList.remove('hidden');
+                input.style.borderColor = '#ef4444';
+            } else {
+                errEl.classList.add('hidden');
+                input.style.borderColor = '';
+            }
+        }
+
+        function handleEnglishNameInput(input) {
+            const raw = input.value;
+            const hasInvalidChars = /[^A-Za-z\s'-]/.test(raw);
+            const errEl = document.getElementById('nameEnglish-error');
+            if (hasInvalidChars) {
+                input.value = raw.replace(/[^A-Za-z\s'-]/g, '').toUpperCase();
+                errEl.innerText = '⚠️ أرجو إدخال الاسم باللغة الإنجليزية فقط';
+                errEl.classList.remove('hidden');
+                input.style.borderColor = '#ef4444';
+            } else {
+                input.value = raw.toUpperCase();
+                errEl.classList.add('hidden');
+                input.style.borderColor = '';
+            }
+        }
+
+        function showFormError(msg) {
+            const box = document.getElementById('form-error-box');
+            box.innerText = '⚠️ ' + msg;
+            box.classList.remove('hidden');
+            box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function clearFormError() {
+            const box = document.getElementById('form-error-box');
+            box.classList.add('hidden');
+            box.innerText = '';
+        }
 
         // Interactive 3D Card Tilt Effect
         const card = document.getElementById('member-card');
@@ -757,56 +833,182 @@
             if (level === 'OtherS') document.getElementById('other-stud-box').classList.remove('hidden');
         }
 
-        function handleFormSubmit(form) {
-            const role = document.getElementById('roleDisplay').value;
-            let phone = document.getElementById('phonePrimary').value;
-            let nameEng = document.getElementById('nameEnglish').value.trim();
+        async function handleFormSubmit(e) {
+            if (e && e.preventDefault) e.preventDefault();
 
-            if (role === 'Course Student') {
-                const cName = document.getElementById('courseName').value;
-                const pName = document.getElementById('parentName').value;
-                const pPhone = document.getElementById('parentPhone').value;
-                const tName = document.getElementById('traineeName').value;
-                const tPhone = document.getElementById('traineePhone').value;
-
-                document.getElementById('hiddenCourseName').value = cName;
-                document.getElementById('hiddenParentName').value = pName;
-                document.getElementById('hiddenParentPhone').value = pPhone;
-                document.getElementById('hiddenTraineeName').value = tName;
-                document.getElementById('hiddenTraineePhone').value = tPhone;
-
-                document.getElementById('nameArabic').value = tName;
-                document.getElementById('phonePrimary').value = pPhone;
-                phone = pPhone;
-
-                document.getElementById('dynamicInfo').value = `الكورس: ${cName} | ولي الأمر: ${pName} (${pPhone}) | المتدرب: ${tName} (${tPhone})`;
-            } else if (role === 'Student') {
-                const level = document.getElementById('studyLevel').value;
-                let val = "";
-                if (level === 'HighSchool') val = "ثانوي - " + document.getElementById('hsType').value;
-                else if (level === 'University') val = "جامعة - كلية " + document.getElementById('facultyInput').value;
-                else if (level === 'OtherS') val = "طالب أخرى - " + document.getElementById('otherStudInput').value;
-                document.getElementById('dynamicInfo').value = val;
+            // منع الإرسال المتكرر نهائياً
+            if (isSubmitting || isSubmitted) {
+                return false;
             }
 
-            const names = nameEng.split(/\s+/);
-            const code = `${(names[0]?.[0] || 'X')}${(names[1]?.[0] || names[0]?.[1] || 'Y')}-${phone.slice(-4)}`.toUpperCase();
+            clearFormError();
 
-            document.getElementById('timestamp').value = new Date().toISOString();
-            document.getElementById('customerCode').value = code;
-            document.getElementById('roleEnglish').value = role;
+            const role = document.getElementById('roleDisplay').value;
+            const nameEngInput = document.getElementById('nameEnglish');
+            const nameEng = nameEngInput.value.trim();
+            const engErrorEl = document.getElementById('nameEnglish-error');
+
+            // التحقق الصارم من الاسم بالإنجليزية
+            if (!/^[A-Za-z][A-Za-z\s'-]*$/.test(nameEng) || nameEng.replace(/[^A-Za-z]/g, '').length < 2) {
+                engErrorEl.innerText = '⚠️ أرجو إدخال الاسم باللغة الإنجليزية فقط (حرفين على الأقل)';
+                engErrorEl.classList.remove('hidden');
+                nameEngInput.style.borderColor = '#ef4444';
+                nameEngInput.focus();
+                showFormError('أرجو إدخال الاسم باللغة الإنجليزية');
+                return false;
+            }
+            engErrorEl.classList.add('hidden');
+            nameEngInput.style.borderColor = '';
+
+            let nameArabic = document.getElementById('nameArabic').value.trim();
+            let phone = document.getElementById('phonePrimary').value.trim();
+            let phoneSecondary = document.getElementById('phoneSecondary').value.trim();
+            let dynamicInfo = document.getElementById('dynamicInfo').value.trim();
+            const gender = document.getElementById('gender').value;
+            const address = document.getElementById('address').value.trim();
+            const email = document.getElementById('email').value.trim();
+
+            let courseName = '', parentName = '', parentPhone = '', traineeName = '', traineePhone = '';
+
+            if (role === 'Course Student') {
+                courseName = document.getElementById('courseName').value.trim();
+                parentName = document.getElementById('parentName').value.trim();
+                parentPhone = document.getElementById('parentPhone').value.trim();
+                traineeName = document.getElementById('traineeName').value.trim();
+                traineePhone = document.getElementById('traineePhone').value.trim();
+
+                if (!courseName || !parentName || !parentPhone || !traineeName || !traineePhone) {
+                    showFormError('يرجى استكمال جميع بيانات الكورس والمتدرب وولي الأمر.');
+                    return false;
+                }
+                if (!/^[\u0621-\u064A\u0671-\u06D3\s]+$/.test(traineeName) || traineeName.replace(/\s/g, '').length < 2) {
+                    showFormError('أرجو إدخال اسم المتدرب باللغة العربية فقط.');
+                    document.getElementById('traineeName').focus();
+                    return false;
+                }
+
+                nameArabic = traineeName;
+                phone = parentPhone;
+                dynamicInfo = `الكورس: ${courseName} | ولي الأمر: ${parentName} (${parentPhone}) | المتدرب: ${traineeName} (${traineePhone})`;
+            } else {
+                const arErrorEl = document.getElementById('nameArabic-error');
+                if (!/^[\u0621-\u064A\u0671-\u06D3\s]+$/.test(nameArabic) || nameArabic.replace(/\s/g, '').length < 2) {
+                    arErrorEl.innerText = '⚠️ أرجو إدخال الاسم باللغة العربية فقط (حرفين على الأقل)';
+                    arErrorEl.classList.remove('hidden');
+                    document.getElementById('nameArabic').style.borderColor = '#ef4444';
+                    document.getElementById('nameArabic').focus();
+                    showFormError('أرجو إدخال الاسم بالكامل باللغة العربية فقط');
+                    return false;
+                }
+                arErrorEl.classList.add('hidden');
+                document.getElementById('nameArabic').style.borderColor = '';
+                if (role === 'Student') {
+                    const level = document.getElementById('studyLevel').value;
+                    if (level === 'HighSchool') dynamicInfo = "ثانوي - " + document.getElementById('hsType').value;
+                    else if (level === 'University') dynamicInfo = "جامعة - كلية " + document.getElementById('facultyInput').value;
+                    else if (level === 'OtherS') dynamicInfo = "طالب أخرى - " + document.getElementById('otherStudInput').value;
+                }
+            }
+
+            if (!gender) {
+                showFormError('يرجى اختيار الجنس.');
+                document.getElementById('gender').focus();
+                return false;
+            }
+
+            // إجبار رقم التليفون على أن يكون 11 رقم بالضبط
+            const cleanPhoneDigits = normalizeDigits(phone).replace(/\D/g, '');
+            if (cleanPhoneDigits.length !== 11) {
+                showFormError('يرجى إدخال رقم تليفون صحيح مكون من 11 رقم بالضبط.');
+                const targetPhoneEl = (role === 'Course Student')
+                    ? document.getElementById('parentPhone')
+                    : document.getElementById('phonePrimary');
+                targetPhoneEl.style.borderColor = '#ef4444';
+                targetPhoneEl.focus();
+                return false;
+            }
+
+            if (phoneSecondary) {
+                const cleanSecDigits = normalizeDigits(phoneSecondary).replace(/\D/g, '');
+                if (cleanSecDigits.length !== 11) {
+                    showFormError('رقم التليفون الاحتياطي يجب أن يكون 11 رقم بالضبط.');
+                    document.getElementById('phoneSecondary').style.borderColor = '#ef4444';
+                    document.getElementById('phoneSecondary').focus();
+                    return false;
+                }
+            }
+
+            // توليد الكود بنفس الصيغة المعتمدة مع ضمان 4 أرقام بعد الداش
+            const cleanWords = nameEng.replace(/[^A-Za-z\s]/g, ' ').trim().split(/\s+/).filter(Boolean);
+            const firstChar = (cleanWords[0]?.[0] || 'X').toUpperCase();
+            const secondChar = (cleanWords.length > 1 ? cleanWords[1][0] : (cleanWords[0]?.[1] || 'Y')).toUpperCase();
+            const lastFour = cleanPhoneDigits.slice(-4);
+            const code = `${firstChar}${secondChar}-${lastFour}`;
+
+            const timestamp = new Date().toISOString();
+
+            // قفل الزر فوراً لمنع الضغط المتكرر
+            isSubmitting = true;
+            const submitBtn = document.getElementById('submit-btn');
+            submitBtn.disabled = true;
+            submitBtn.classList.add('opacity-60', 'cursor-not-allowed', 'pointer-events-none');
+            submitBtn.innerText = 'جاري الحفظ... Saving...';
+
+            const payload = {
+                submissionId: currentSubmissionId,
+                timestamp,
+                customerCode: code,
+                role,
+                nameArabic,
+                nameEnglish: nameEng.toUpperCase(),
+                phonePrimary: normalizeDigits(phone).trim(),
+                phoneSecondary: normalizeDigits(phoneSecondary).trim(),
+                gender,
+                address,
+                email,
+                dynamicInfo,
+                courseName,
+                parentName,
+                parentPhone: normalizeDigits(parentPhone).trim(),
+                traineeName,
+                traineePhone: normalizeDigits(traineePhone).trim()
+            };
 
             window.tempData = {
-                name: nameEng,
+                name: nameEng.toUpperCase(),
                 code: code,
                 roleLabel: document.getElementById('roleDisplay').options[document.getElementById('roleDisplay').selectedIndex].text.split(' | ')[1],
                 roleValue: role
             };
 
-            document.getElementById('submit-btn').disabled = true;
-            document.getElementById('submit-btn').innerText = 'Saving...';
-            submitted = true;
-            return true;
+            try {
+                const response = await fetch('/api/register', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                const result = await response.json().catch(() => ({}));
+
+                if (!response.ok || !result.success) {
+                    throw new Error(result.message || 'تعذر حفظ البيانات، يرجى المحاولة مرة أخرى.');
+                }
+
+                if (result.customerCode) {
+                    window.tempData.code = result.customerCode;
+                }
+
+                isSubmitted = true;
+                showSuccess();
+            } catch (err) {
+                isSubmitting = false;
+                submitBtn.disabled = false;
+                submitBtn.classList.remove('opacity-60', 'cursor-not-allowed', 'pointer-events-none');
+                submitBtn.innerText = 'Complete Registration';
+                showFormError(err.message || 'حدث خطأ أثناء الاتصال بالخادم، يرجى المحاولة مرة أخرى.');
+            }
+
+            return false;
         }
 
         function showSuccess() {
